@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Columbia Heights Partners & Veda Global LP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e5e5;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #1a1a1a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.02) 100%);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fund-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #1a1a1a;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            max-width: 900px;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #666;
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #1a1a1a;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border: 2px solid #1a1a1a;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: #1a1a1a;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: #1a1a1a;
+        }
+
+        .cta-button.secondary:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 5rem 3rem;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stats-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .stats-header h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .fund-divider {
+            height: 1px;
+            background: #333;
+            margin: 3rem 0;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 3rem;
+            background: #ffffff;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+
+        .about p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .feature {
+            padding: 2rem;
+            background: #f8f9fa;
+            border-left: 3px solid #1a1a1a;
+        }
+
+        .feature h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            color: #666;
+            margin: 0;
+        }
+
+        /* Strategy Section */
+        .strategy {
+            padding: 8rem 3rem;
+            background: #f8f9fa;
+        }
+
+        .strategy-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .strategy h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .strategy-card {
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: 4px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .strategy-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Letters & Resources Section */
+        .resources {
+            padding: 8rem 3rem;
+            background: #ffffff;
+        }
+
+        .resources-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .resources h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            padding: 2.5rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .resource-card:hover {
+            border-color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        .resource-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .resource-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: #1a1a1a;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 2px solid #1a1a1a;
+            transition: all 0.3s;
+        }
+
+        .resource-link:hover {
+            color: #666;
+            border-color: #666;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 8rem 3rem;
+            background: #f8f9fa;
+        }
+
+        .team-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .team h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+
+        .team p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .team-member {
+            margin-top: 4rem;
+            padding: 3rem;
+            background: #ffffff;
+            border-radius: 4px;
+        }
+
+        .team-member h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .title {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-member .bio {
+            color: #666;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 3rem;
+            background: #ffffff;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+
+        .contact p {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            text-align: left;
+        }
+
+        .contact-item h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .contact-item a {
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #666;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .stats-grid {
+                gap: 3rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Columbia Heights</div>
+            <ul class="nav-links">
+                <li><a href="#funds">Funds</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="fund-badge">Investment Management</div>
+            <h1><strong>Exceptional returns</strong> through concentrated conviction investing</h1>
+            <p>Columbia Heights manages two specialized funds: Columbia Heights Partners (US equity) and Veda Global LP (Indian equity), both focused on quality growth businesses with sustainable competitive advantages.</p>
+            <div class="cta-buttons">
+                <a href="#resources" class="cta-button">View Fact Sheets</a>
+                <a href="https://gorav.substack.com" target="_blank" class="cta-button secondary">Read Our Letters</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="funds">
+        <div class="stats-container">
+            <div class="stats-header">
+                <h3>Columbia Heights Partners</h3>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">+117%</div>
+                    <div class="stat-label">2023 Annual Return</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+80%</div>
+                    <div class="stat-label">H1 2023 Return</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">US Equity</div>
+                    <div class="stat-label">Long-Only</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">All-Cap</div>
+                    <div class="stat-label">Growth & Value</div>
+                </div>
+            </div>
+
+            <div class="fund-divider"></div>
+
+            <div class="stats-header">
+                <h3>Veda Global LP</h3>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">+69%</div>
+                    <div class="stat-label">2024 Return</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+103%</div>
+                    <div class="stat-label">Total Return Since 2021</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">22%</div>
+                    <div class="stat-label">IRR Since Inception</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">India</div>
+                    <div class="stat-label">Equity Focus</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div>
+                <h2>Conviction-driven excellence</h2>
+                <p>Columbia Heights employs a concentrated, long-only approach focused on identifying exceptional businesses with sustainable competitive advantages across two specialized mandates.</p>
+                <p>We seek companies demonstrating strong growth trajectories, robust cash generation, exceptional return on equity, and genuine pricing power—the hallmarks of enduring business quality.</p>
+            </div>
+            <div class="about-features">
+                <div class="feature">
+                    <h3>Quality Focus</h3>
+                    <p>Concentrated portfolios of high-conviction positions in businesses with proven fundamentals</p>
+                </div>
+                <div class="feature">
+                    <h3>Fundamental Research</h3>
+                    <p>Deep, bottom-up analysis to identify businesses with sustainable competitive moats</p>
+                </div>
+                <div class="feature">
+                    <h3>Long-Term Mindset</h3>
+                    <p>Patient capital allocation focused on compounding returns over market cycles</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="strategy" id="philosophy">
+        <div class="strategy-container">
+            <h2>Investment Philosophy</h2>
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h3>Growth Orientation</h3>
+                    <p>We identify companies with superior growth prospects driven by secular trends, market leadership, and operational excellence.</p>
+                </div>
+                <div class="strategy-card">
+                    <h3>Cash Flow Generation</h3>
+                    <p>Positive, sustainable cash flow serves as proof of business model viability and provides fuel for reinvestment and compounding.</p>
+                </div>
+                <div class="strategy-card">
+                    <h3>Return on Equity</h3>
+                    <p>High ROE demonstrates capital efficiency and management's ability to generate superior returns on shareholder capital.</p>
+                </div>
+                <div class="strategy-card">
+                    <h3>Pricing Power</h3>
+                    <p>The ability to raise prices without losing customers reflects genuine competitive moats and sustainable profitability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="resources-container">
+            <h2>Letters & Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>Columbia Heights Partners Fact Sheets</h3>
+                    <p>Detailed performance metrics, portfolio composition, and investment commentary for our US equity strategy.</p>
+                    <a href="https://gorav.substack.com" target="_blank" class="resource-link">View Fact Sheets →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Veda Global LP Fact Sheets</h3>
+                    <p>Performance data, holdings analysis, and market insights for our India-focused equity fund.</p>
+                    <a href="https://gorav.substack.com/p/veda-global-lp" target="_blank" class="resource-link">View Fact Sheets →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Investor Letters</h3>
+                    <p>Regular updates on market perspectives, portfolio activities, and long-term investment thesis.</p>
+                    <a href="https://gorav.substack.com" target="_blank" class="resource-link">Read Letters →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Fee Structure</h3>
+                    <p>Transparent fee information and alignment of interests with our limited partners.</p>
+                    <a href="mailto:gk@columbiaheights.co" class="resource-link">Request Information →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Investment Strategy</h3>
+                    <p>Comprehensive overview of our investment process, research methodology, and risk management framework.</p>
+                    <a href="mailto:gk@columbiaheights.co" class="resource-link">Request Deck →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Portfolio Commentary</h3>
+                    <p>In-depth analysis of portfolio positions, sector themes, and market opportunities via Substack.</p>
+                    <a href="https://gorav.substack.com" target="_blank" class="resource-link">Subscribe →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="team-container">
+            <h2>Leadership</h2>
+            <p>Columbia Heights is led by experienced investment professionals with deep expertise in equity research and portfolio management.</p>
+            
+            <div class="team-member">
+                <h3>Gorav Khanna</h3>
+                <div class="title">Founder & Portfolio Manager</div>
+                <div class="bio">
+                    <p>Gorav founded Columbia Heights Partners and Veda Global LP with a focus on concentrated, conviction-driven investing in quality growth businesses. With extensive experience in fundamental equity research and portfolio management, Gorav employs a disciplined approach centered on identifying companies with sustainable competitive advantages, strong cash generation, and exceptional management teams.</p>
+                    <p style="margin-top: 1rem;">His investment philosophy emphasizes deep fundamental research, long-term thinking, and alignment of interests with limited partners. Gorav regularly shares insights and portfolio commentary through his widely-read Substack publication.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2>Investor Relations</h2>
+            <p>Columbia Heights works with qualified investors seeking exceptional long-term returns.</p>
+            <a href="mailto:gk@columbiaheights.co" class="cta-button">Contact Us</a>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Office</h4>
+                    <p>55 Water Street, 3rd Floor<br>Brooklyn, NY 11201</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <p><a href="mailto:gk@columbiaheights.co">gk@columbiaheights.co</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>Insights</h4>
+                    <p><a href="https://gorav.substack.com" target="_blank">gorav.substack.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Columbia Heights Partners, LP. All rights reserved.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Past performance is not indicative of future results. Investing involves risk including possible loss of principal. Veda Global LP 2024 return: 69% vs MSCI India 8%. Total return since 2021 inception: 103% vs MSCI India 27%.</p>
+    </footer>
+</body>
+</html>
